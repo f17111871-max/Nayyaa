@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Monthsary Kita</title>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#eadfc6;--paper2:#e0d1b1;--ink:#3a2a1f;--soft:#7a6652;--red:#8e2f2a;--gold:#b98a2c;--teal:#56766f;--card:#f6eedb;--line:rgba(58,42,31,.35);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#241b15;--paper2:#2e231b;--ink:#eadfc6;--soft:#b5a287;--red:#d27a6e;--gold:#d9b05a;--teal:#8bb0a8;--card:#33271e;--line:rgba(234,223,198,.3);color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#241b15;--paper2:#2e231b;--ink:#eadfc6;--soft:#b5a287;--red:#d27a6e;--gold:#d9b05a;--teal:#8bb0a8;--card:#33271e;--line:rgba(234,223,198,.3);color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.65 "IM Fell English",Georgia,serif;
+background-image:radial-gradient(circle at 20% 10%,rgba(185,138,44,.12),transparent 40%),radial-gradient(circle at 85% 80%,rgba(142,47,42,.08),transparent 45%)}
+.type{font-family:"Special Elite","Courier New",monospace}
+main{max-width:760px;margin:0 auto;padding:28px 18px 60px}
+section{margin:56px 0}
+h1,h2{font-weight:400;margin:0}
+h2{font-size:30px;font-style:italic;text-align:center;margin-bottom:20px}
+.rule{border:0;border-top:3px double var(--line);margin:0 0 26px}
+
+/* postcard hero */
+.card{background:var(--card);border:1px solid var(--line);box-shadow:0 2px 0 var(--line),0 14px 30px -18px rgba(0,0,0,.5);position:relative}
+.hero{padding:26px 22px 30px;border:10px solid transparent;border-image:repeating-linear-gradient(135deg,var(--red) 0 12px,var(--card) 12px 22px,var(--teal) 22px 34px,var(--card) 34px 44px) 10}
+.hero-top{display:flex;justify-content:space-between;align-items:flex-start;gap:14px}
+.stamp{width:92px;padding:8px;background:var(--paper2);border:2px dashed var(--soft);text-align:center;transform:rotate(3deg);flex:none}
+.stamp b{display:block;font-size:34px;line-height:1;color:var(--red);font-weight:400}
+.stamp small{font-size:11px;color:var(--soft)}
+.postmark{position:absolute;right:92px;top:34px;width:92px;height:92px;border:2px solid var(--red);border-radius:50%;color:var(--red);display:grid;place-items:center;text-align:center;font-size:11px;line-height:1.2;transform:rotate(-14deg);opacity:.7;pointer-events:none}
+.hero h1{font-size:clamp(40px,11vw,68px);line-height:1.05;margin-top:22px;font-style:italic}
+.num3{display:block;text-align:center;font-size:1.5em;line-height:1.1;color:var(--red)}
+.hero p{margin:14px 0 0;color:var(--soft);max-width:34ch}
+.names{margin-top:22px;border-top:1px solid var(--line);padding-top:12px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+
+/* counter */
+.count{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.count div{background:var(--card);border:1px solid var(--line);padding:16px 6px;text-align:center}
+.count b{display:block;font-size:40px;font-weight:400;line-height:1.1;color:var(--red)}
+.count span{font-size:14px;color:var(--soft)}
+.next{text-align:center;margin-top:16px;color:var(--soft)}
+
+/* polaroids */
+.wall{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:26px 20px;padding:6px}
+.pol{background:#fbf6e8;color:#3a2a1f;padding:12px 12px 8px;box-shadow:0 10px 22px -12px rgba(0,0,0,.6);transform:rotate(var(--r))}
+.pol:nth-child(1){--r:-3deg}.pol:nth-child(2){--r:2deg;margin-top:14px}.pol:nth-child(3){--r:-1.5deg}
+.pic{aspect-ratio:1;width:100%;border:0;display:grid;place-items:center;text-align:center;background:linear-gradient(145deg,#cdbb97,#b9a47c);color:#5b4a37;font:14px "Special Elite",monospace;cursor:pointer;background-size:cover;background-position:center;filter:sepia(.45) contrast(.95)}
+.pic:focus-visible,.btn:focus-visible,input:focus-visible,[contenteditable]:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.cap{font:15px "Special Elite",monospace;text-align:center;padding:10px 4px 4px;min-height:44px}
+
+/* timeline */
+.tl{list-style:none;margin:0;padding:0 0 0 26px;border-left:2px dotted var(--soft)}
+.tl li{position:relative;margin:0 0 24px;padding-left:14px}
+.tl li::before{content:"";position:absolute;left:-35px;top:7px;width:14px;height:14px;border-radius:50%;background:var(--gold);border:3px solid var(--paper)}
+.tl em{font-family:"Special Elite",monospace;font-style:normal;font-size:14px;color:var(--red)}
+.tl p{margin:2px 0 0}
+
+/* letter */
+.letter{padding:30px 26px;background-image:repeating-linear-gradient(transparent 0 33px,rgba(86,118,111,.25) 33px 34px);line-height:34px;font-size:18px}
+.letter p{margin:0 0 34px}
+.sign{text-align:right;font-style:italic}
+
+/* controls */
+.btn{font:15px "Special Elite",monospace;background:var(--ink);color:var(--paper);border:0;padding:10px 16px;cursor:pointer}
+.btn.alt{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+input{font:15px "Special Elite",monospace;background:var(--paper2);color:var(--ink);border:1px solid var(--line);padding:8px 10px;min-width:0}
+.edit{margin-top:14px;display:none;gap:10px;flex-wrap:wrap}
+.edit.on{display:flex}
+.edit label{display:flex;flex-direction:column;font-size:13px;color:var(--soft);gap:3px}
+footer{text-align:center;color:var(--soft);font-size:14px;margin-top:50px}
+.bar{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+[contenteditable]{border-radius:2px}
+@media (prefers-reduced-motion:no-preference){.hero{animation:in .9s ease both}@keyframes in{from{opacity:0;transform:translateY(10px)}}}
+@media (max-width:480px){.postmark{display:none}.letter{padding:24px 16px}}
+</style>
+</head>
+<body>
+<main>
+  <div class="card hero">
+    <div class="hero-top">
+      <div class="type" style="font-size:14px;color:var(--soft)">KARTU POS · UNTUK YANG TERSAYANG</div>
+      <div class="stamp type"><small>bulan ke</small><b id="mNum">1</b><small>bersama</small></div>
+    </div>
+    <div class="postmark type"><span id="pmDate">01 JAN<br>2026</span></div>
+    <h1 id="title">Selamat Tanggal <span class="num3">3</span></h1>
+    <div class="names type">
+      <span id="whoLine">Dari: Aku · Untuk: Kamu</span>
+    </div>
+  </div>
+
+  <section>
+    <h2>A letter for you</h2>
+    <hr class="rule">
+    <div class="card letter" contenteditable="true">
+      <p>Untukmu yang membuat hari biasa terasa seperti film lama yang hangat,</p>
+      <p>Terima kasih untuk satu bulan yang pelan, manis, dan penuh tawa. Aku harap kita terus menambah halaman di album ini.</p>
+      <p class="sign">Selalu milikmu,<br><span id="sig">Aku</span></p>
+    </div>
+  </section>
+
+  <div class="bar type"><button class="btn alt" id="theme" type="button">Ganti suasana: terang / gelap</button></div>
+  <footer class="type">Dibuat dengan cinta · cetakan tahun <span id="yr"></span></footer>
+</main>
+
+<script>
+(function(){
+  var KEY="monthsary-v1", $=function(i){return document.getElementById(i)};
+  var d={n1:"Aku",n2:"Kamu",dt:""};
+  try{var s=localStorage.getItem(KEY);if(s)d=Object.assign(d,JSON.parse(s))}catch(e){}
+  if(!d.dt){var t=new Date();t.setMonth(t.getMonth()-1);d.dt=t.toISOString().slice(0,10)}
+  var MON=["JAN","FEB","MAR","APR","MEI","JUN","JUL","AGU","SEP","OKT","NOV","DES"];
+  function render(){
+    var start=new Date(d.dt+"T00:00:00"),now=new Date();
+    var m=(now.getFullYear()-start.getFullYear())*12+now.getMonth()-start.getMonth();
+    if(now.getDate()<start.getDate())m--;
+    if(m<0)m=0;
+    $("mNum").textContent=m;
+    $("whoLine").textContent="Dari: "+d.n1+" · Untuk: "+d.n2;
+    $("sig").textContent=d.n1;
+    $("pmDate").innerHTML=String(start.getDate()).padStart(2,"0")+" "+MON[start.getMonth()]+"<br>"+start.getFullYear();
+  }
+  $("theme").onclick=function(){
+    var r=document.documentElement,dark=getComputedStyle(r).colorScheme.indexOf("dark")>-1;
+    r.setAttribute("data-theme",dark?"light":"dark");
+  };
+  $("yr").textContent=new Date().getFullYear();
+  render();setInterval(render,60000);
+})();
+</script>
+</body>
+</html>
