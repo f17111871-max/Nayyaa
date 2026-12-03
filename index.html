@@ -3,209 +3,144 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Untuk Nayya 🎂</title>
+<title>Monthsary Kita</title>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Special+Elite&display=swap" rel="stylesheet">
 <style>
-:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#0b0b1a;--tx:#f6e9ff;--ac:#ff8fb8;--paper:#fff7ee;--ink:#4a3340}
+:root{--paper:#eadfc6;--paper2:#e0d1b1;--ink:#3a2a1f;--soft:#7a6652;--red:#8e2f2a;--gold:#b98a2c;--teal:#56766f;--card:#f6eedb;--line:rgba(58,42,31,.35);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#241b15;--paper2:#2e231b;--ink:#eadfc6;--soft:#b5a287;--red:#d27a6e;--gold:#d9b05a;--teal:#8bb0a8;--card:#33271e;--line:rgba(234,223,198,.3);color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#241b15;--paper2:#2e231b;--ink:#eadfc6;--soft:#b5a287;--red:#d27a6e;--gold:#d9b05a;--teal:#8bb0a8;--card:#33271e;--line:rgba(234,223,198,.3);color-scheme:dark}
+*{box-sizing:border-box}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{height:100%;margin:0;background:var(--bg);color:var(--tx);font-family:Georgia,'Times New Roman',serif;overflow:hidden;touch-action:manipulation}
-.scene{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:20px;text-align:center;opacity:0;pointer-events:none;transition:opacity 1s}
-.scene.on{opacity:1;pointer-events:auto}
-h1{font-size:1.7rem;margin:0;font-weight:normal}
-p.hint{margin:0;opacity:.75;font-size:1rem;min-height:1.4em}
-.btn{background:var(--ac);color:#3a1226;border:0;border-radius:999px;padding:14px 34px;font:inherit;font-size:1.15rem;cursor:pointer;box-shadow:0 0 28px #ff8fb855}
-#cake{width:min(78vw,320px);height:auto;overflow:visible}
-.candle{cursor:pointer}
-.flame{transform-origin:center bottom;animation:fl .5s infinite alternate ease-in-out}
-@keyframes fl{from{transform:scale(1) rotate(-3deg)}to{transform:scale(1.15,1.05) rotate(3deg)}}
-.candle.off .flame{display:none}
-.smoke{opacity:0}
-.candle.off .smoke{animation:sm 1.6s forwards}
-@keyframes sm{0%{opacity:.8;transform:translateY(0)}100%{opacity:0;transform:translateY(-30px)}}
-canvas{position:fixed;inset:0;pointer-events:none;z-index:9}
-#gift{position:absolute;width:130px;height:130px;left:calc(50% - 65px);top:calc(50% - 90px);cursor:pointer;transition:left .45s cubic-bezier(.5,1.6,.5,1),top .45s cubic-bezier(.5,1.6,.5,1);animation:bob 1.6s infinite ease-in-out}
-@keyframes bob{50%{transform:translateY(-10px) rotate(2deg)}}
-#gift .b{position:absolute;bottom:0;left:8px;right:8px;height:80px;background:#e8467c;border-radius:6px}
-#gift .l{position:absolute;bottom:76px;left:0;right:0;height:34px;background:#ff6a9b;border-radius:6px;transition:transform .9s,opacity .9s}
-#gift .v{position:absolute;bottom:0;left:calc(50% - 10px);width:20px;height:110px;background:#ffd86b}
-#gift .r1,#gift .r2{position:absolute;bottom:106px;width:34px;height:26px;border:7px solid #ffd86b;border-radius:50% 50% 50% 0;transition:opacity .9s}
-#gift .r1{left:28px;transform:rotate(-20deg)}#gift .r2{right:28px;transform:scaleX(-1) rotate(-20deg)}
-#gift.open{animation:none}
-#gift.open .l,#gift.open .r1,#gift.open .r2{transform:translateY(-120px) rotate(25deg);opacity:0}
-#gift.run{animation:none}
-#giftmsg{position:absolute;left:0;right:0;bottom:12%;text-align:center;padding:0 20px;opacity:.85}
-#quiz{position:fixed;left:0;right:0;bottom:0;background:#1d1636;border-radius:22px 22px 0 0;padding:22px 20px calc(24px + env(safe-area-inset-bottom,0px));transform:translateY(105%);transition:transform .4s;z-index:5;box-shadow:0 -10px 40px #000a}
-#quiz.on{transform:none}
-#quiz .n{font-size:.85rem;opacity:.6;margin-bottom:6px}
-#quiz .q{font-size:1.25rem;margin-bottom:16px;line-height:1.35}
-#quiz button{display:block;width:100%;margin:8px 0;padding:14px;border-radius:14px;border:1px solid #ffffff30;background:#2a2150;color:var(--tx);font:inherit;font-size:1.05rem;text-align:left}
-#quiz button:active{background:#3b2e6e}
-#letter{position:fixed;inset:0;z-index:6;background:#0b0b1ae6;display:flex;align-items:center;justify-content:center;padding:calc(18px + env(safe-area-inset-top,0px)) 16px calc(18px + env(safe-area-inset-bottom,0px));opacity:0;pointer-events:none;transition:opacity 1.2s}
-#letter.on{opacity:1;pointer-events:auto}
-#paper{background:var(--paper);color:var(--ink);border-radius:10px;width:100%;max-width:440px;max-height:100%;overflow-y:auto;padding:26px 22px;font-size:1.08rem;line-height:1.65;white-space:pre-wrap;box-shadow:0 10px 50px #000b}
-#ily{display:block;margin:28px auto 6px;background:#ff6a9b;color:#fff;border:0;border-radius:999px;padding:14px 38px;font:inherit;font-size:1.2rem;box-shadow:0 0 24px #ff6a9b88;animation:pl 1.4s infinite ease-in-out}
-@keyframes pl{50%{transform:scale(1.08)}}
-#ily:active{transform:scale(.94)}
-#mute{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));right:12px;z-index:8;background:#ffffff18;color:var(--tx);border:0;border-radius:50%;width:40px;height:40px;font-size:1.1rem;display:none}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.65 "IM Fell English",Georgia,serif;
+background-image:radial-gradient(circle at 20% 10%,rgba(185,138,44,.12),transparent 40%),radial-gradient(circle at 85% 80%,rgba(142,47,42,.08),transparent 45%)}
+.type{font-family:"Special Elite","Courier New",monospace}
+main{max-width:760px;margin:0 auto;padding:28px 18px 60px}
+section{margin:56px 0}
+h1,h2{font-weight:400;margin:0}
+h2{font-size:30px;font-style:italic;text-align:center;margin-bottom:20px}
+.rule{border:0;border-top:3px double var(--line);margin:0 0 26px}
+
+/* postcard hero */
+.card{background:var(--card);border:1px solid var(--line);box-shadow:0 2px 0 var(--line),0 14px 30px -18px rgba(0,0,0,.5);position:relative}
+.hero{padding:26px 22px 30px;border:10px solid transparent;border-image:repeating-linear-gradient(135deg,var(--red) 0 12px,var(--card) 12px 22px,var(--teal) 22px 34px,var(--card) 34px 44px) 10}
+.hero-top{display:flex;justify-content:space-between;align-items:flex-start;gap:14px}
+.stamp{width:92px;padding:8px;background:var(--paper2);border:2px dashed var(--soft);text-align:center;transform:rotate(3deg);flex:none}
+.stamp b{display:block;font-size:34px;line-height:1;color:var(--red);font-weight:400}
+.stamp small{font-size:11px;color:var(--soft)}
+.postmark{position:absolute;right:92px;top:34px;width:92px;height:92px;border:2px solid var(--red);border-radius:50%;color:var(--red);display:grid;place-items:center;text-align:center;font-size:11px;line-height:1.2;transform:rotate(-14deg);opacity:.7;pointer-events:none}
+.hero h1{font-size:clamp(40px,11vw,68px);line-height:1.05;margin-top:22px;font-style:italic}
+.num3{display:block;text-align:center;font-size:1.5em;line-height:1.1;color:var(--red)}
+.hero p{margin:14px 0 0;color:var(--soft);max-width:34ch}
+.names{margin-top:22px;border-top:1px solid var(--line);padding-top:12px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+
+/* counter */
+.count{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.count div{background:var(--card);border:1px solid var(--line);padding:16px 6px;text-align:center}
+.count b{display:block;font-size:40px;font-weight:400;line-height:1.1;color:var(--red)}
+.count span{font-size:14px;color:var(--soft)}
+.next{text-align:center;margin-top:16px;color:var(--soft)}
+
+/* polaroids */
+.wall{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:26px 20px;padding:6px}
+.pol{background:#fbf6e8;color:#3a2a1f;padding:12px 12px 8px;box-shadow:0 10px 22px -12px rgba(0,0,0,.6);transform:rotate(var(--r))}
+.pol:nth-child(1){--r:-3deg}.pol:nth-child(2){--r:2deg;margin-top:14px}.pol:nth-child(3){--r:-1.5deg}
+.pic{aspect-ratio:1;width:100%;border:0;display:grid;place-items:center;text-align:center;background:linear-gradient(145deg,#cdbb97,#b9a47c);color:#5b4a37;font:14px "Special Elite",monospace;cursor:pointer;background-size:cover;background-position:center;filter:sepia(.45) contrast(.95)}
+.pic:focus-visible,.btn:focus-visible,input:focus-visible,[contenteditable]:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.cap{font:15px "Special Elite",monospace;text-align:center;padding:10px 4px 4px;min-height:44px}
+
+/* timeline */
+.tl{list-style:none;margin:0;padding:0 0 0 26px;border-left:2px dotted var(--soft)}
+.tl li{position:relative;margin:0 0 24px;padding-left:14px}
+.tl li::before{content:"";position:absolute;left:-35px;top:7px;width:14px;height:14px;border-radius:50%;background:var(--gold);border:3px solid var(--paper)}
+.tl em{font-family:"Special Elite",monospace;font-style:normal;font-size:14px;color:var(--red)}
+.tl p{margin:2px 0 0}
+
+/* letter */
+.letter{padding:30px 26px;background-image:repeating-linear-gradient(transparent 0 33px,rgba(86,118,111,.25) 33px 34px);line-height:34px;font-size:18px}
+.letter p{margin:0 0 34px}
+.sign{text-align:right;font-style:italic}
+
+/* controls */
+.btn{font:15px "Special Elite",monospace;background:var(--ink);color:var(--paper);border:0;padding:10px 16px;cursor:pointer}
+.btn.alt{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+input{font:15px "Special Elite",monospace;background:var(--paper2);color:var(--ink);border:1px solid var(--line);padding:8px 10px;min-width:0}
+.edit{margin-top:14px;display:none;gap:10px;flex-wrap:wrap}
+.edit.on{display:flex}
+.edit label{display:flex;flex-direction:column;font-size:13px;color:var(--soft);gap:3px}
+footer{text-align:center;color:var(--soft);font-size:14px;margin-top:50px}
+.bar{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+[contenteditable]{border-radius:2px}
+@media (prefers-reduced-motion:no-preference){.hero{animation:in .9s ease both}@keyframes in{from{opacity:0;transform:translateY(10px)}}}
+@media (max-width:480px){.postmark{display:none}.letter{padding:24px 16px}}
 </style>
 </head>
 <body>
-<button id="mute" aria-label="Musik">🔊</button>
-<canvas id="cv"></canvas>
+<main>
+  <div class="card hero">
+    <div class="hero-top">
+      <div class="type" style="font-size:14px;color:var(--soft)">KARTU POS · UNTUK YANG TERSAYANG</div>
+      <div class="stamp type"><small>bulan ke</small><b id="mNum">1</b><small>bersama</small></div>
+    </div>
+    <div class="postmark type"><span id="pmDate">01 JAN<br>2026</span></div>
+    <h1 id="title">Selamat Tanggal <span class="num3">3</span></h1>
+    <div class="names type">
+      <span id="whoLine">Dari: Aku · Untuk: Kamu</span>
+      <button class="btn alt" id="editBtn" type="button">Ubah data</button>
+    </div>
+    <div class="edit type" id="edit">
+      <label>Namamu<input id="n1" value="Aku"></label>
+      <label>Nama dia<input id="n2" value="Kamu"></label>
+      <label>Tanggal jadian<input id="dt" type="date"></label>
+      <button class="btn" id="save" type="button" style="align-self:end">Simpan</button>
+    </div>
+  </div>
 
-<section class="scene on" id="s0">
-  <h1>Ada sesuatu<br>buat Nayya ✨</h1>
-  <p class="hint">Nyalakan suara ya</p>
-  <button class="btn" id="go">Mulai</button>
-</section>
+  <section>
+    <h2>A letter for you</h2>
+    <hr class="rule">
+    <div class="card letter" contenteditable="true">
+      <p>Untukmu yang membuat hari biasa terasa seperti film lama yang hangat,</p>
+      <p>Terima kasih untuk satu bulan yang pelan, manis, dan penuh tawa. Aku harap kita terus menambah halaman di album ini.</p>
+      <p class="sign">Selalu milikmu,<br><span id="sig">Aku</span></p>
+    </div>
+  </section>
 
-<section class="scene" id="s1">
-  <h1 id="t1">Selamat ulang tahun, Nayya!</h1>
-  <svg id="cake" viewBox="0 0 300 260">
-    <ellipse cx="150" cy="236" rx="135" ry="14" fill="#000" opacity=".4"/>
-    <rect x="30" y="160" width="240" height="72" rx="10" fill="#f4a6c3"/>
-    <rect x="50" y="110" width="200" height="56" rx="10" fill="#ffd0e0"/>
-    <path d="M50 122q16 18 33 0t33 0 33 0 33 0 33 0 33 0v-12H50z" fill="#fff4f8"/>
-    <path d="M30 172q20 20 40 0t40 0 40 0 40 0 40 0 40 0v-12H30z" fill="#fff4f8"/>
-    <g id="candles"></g>
-  </svg>
-  <p class="hint" id="h1">Pencet lilinnya biar mati 🕯️</p>
-</section>
-
-<section class="scene" id="s2">
-  <div id="gift"><i class="b"></i><i class="v"></i><i class="l"></i><i class="r1"></i><i class="r2"></i></div>
-  <p class="hint" id="giftmsg">Ada kado buat kamu. Pencet ya 🎁</p>
-</section>
-
-<div id="quiz"><div class="n"></div><div class="q"></div><div class="o"></div></div>
-<div id="letter"><div id="paper"></div></div>
+  <div class="bar type"><button class="btn alt" id="theme" type="button">Ganti suasana: terang / gelap</button></div>
+  <footer class="type">Dibuat dengan cinta · cetakan tahun <span id="yr"></span></footer>
+</main>
 
 <script>
-/* ====== EDIT DI SINI ====== */
-// Pilihan PERTAMA di tiap soal = jawaban benar (urutan diacak otomatis).
-const QUIZ=[
- {q:"Kapan pertama kali aku reach out kamu?",o:["Oct 24","Oct 25","Oct 26"]},
- {q:"Tanggal berapa kita jadian?",o:["Nov 4","Nov 3","Nov 8"]},
- {q:"Kenapa aku sayang kamu?",o:["Semua jawaban benar","Karena kamu cantik dan menggemaskan","Karena kamu selalu punya cara buat bikin aku bahagia","Karena kamu adalah kamu, dan aku nggak butuh alasan lain buat sayang sama kamu"]}
-];
-const LETTER=`happy birthday, sayangg 🤍
-
-today is all about you, and i hope you get to enjoy every little moment of it. i wish you nothing but happiness, good health, endless blessings, and all the things your heart has been hoping for. may this new chapter of your life bring you closer to everything you’ve been dreaming of.
-
-thank you for coming into my life and letting me be part of yours, i honestly feel lucky to have you in my life. out of all the people i could’ve met, somehow i got to meet you, and i’m really glad that i did. i just want you to know how grateful i am to have you in my life. i’m really happy that i got to know you and be part of your days. thank you for being you, for all the little things you do, and for making my days a little more special. you might not realize it, but your presence means a lot to me. even the simplest moments with you are something i genuinely appreciate.
-
-i hope you always see yourself the way i see you. you don’t have to be perfect, you don’t have to have everything figured out, and you don’t have to be strong all the time. just being yourself is already more than enough. you deserve to be loved, appreciated, understood, and treated with kindness.
-
-i can’t promise that everything will always be perfect, but i hope we get to create more memories, learn more about each other, have more random conversations, and grow together. let’s make it happen, sayangg.
-
-and i’m sorry if i haven’t been the best partner for you yet. i know i still have a lot to learn, but being with you makes me wanna keep improving myself and become a better partner for you. i hope we can keep learning, understanding, and growing together. i may not always get everything right, but i’ll always do my best for us.
-
-i hope i can keep making you feel loved and appreciated in my own little ways. enjoy your special day, pretty girl. you deserve all the beautiful things this world has to offer. i’m always rooting for you. here’s to more birthdays, more memories, and more beautiful moments together. love you lots! ❤️`;
-/* ========================== */
-
-const $=s=>document.querySelector(s);
-const show=id=>{document.querySelectorAll('.scene').forEach(e=>e.classList.remove('on'));$(id).classList.add('on')};
-
-/* ---- musik lembut (WebAudio) ---- */
-let ac,master,muted=false,step=0,nextT=0,timer;
-const mel=[523,659,784,659,587,698,880,698,523,659,784,1047,988,784,659,587];
-const bass=[131,131,175,175,196,196,131,131];
-function startMusic(){
-  ac=new (window.AudioContext||window.webkitAudioContext)();
-  master=ac.createGain();master.gain.value=.5;
-  const d=ac.createDelay();d.delayTime.value=.38;const fb=ac.createGain();fb.gain.value=.38;
-  d.connect(fb);fb.connect(d);master.connect(d);d.connect(ac.destination);master.connect(ac.destination);
-  nextT=ac.currentTime+.1;
-  timer=setInterval(()=>{while(nextT<ac.currentTime+1){play(step++);nextT+=.5}},200);
-}
-function tone(f,t,dur,vol,type){
-  const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;
-  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
-  o.connect(g);g.connect(master);o.start(t);o.stop(t+dur+.05);
-}
-function play(i){
-  const t=nextT,s=i%16;
-  if(s%2===0||Math.random()<.5)tone(mel[s],t,1.6,.11,'sine');
-  if(s%2===0)tone(bass[(s/2)|0],t,2,.1,'triangle');
-}
-$('#mute').onclick=()=>{muted=!muted;master.gain.value=muted?0:.5;$('#mute').textContent=muted?'🔇':'🔊'};
-
-/* ---- scene 1: kue ---- */
-const cg=$('#candles');let left=5;const cols=['#6ec6ff','#ffd86b','#9bf0b0','#ff9a9a','#c9a6ff'];
-for(let i=0;i<5;i++){
-  const x=75+i*38;
-  cg.insertAdjacentHTML('beforeend',`<g class="candle" data-i="${i}">
-  <rect x="${x-20}" y="30" width="40" height="86" fill="transparent"/>
-  <rect x="${x-5}" y="70" width="10" height="42" rx="2" fill="${cols[i]}"/>
-  <g class="flame"><ellipse cx="${x}" cy="58" rx="6" ry="11" fill="#ffb347"/><ellipse cx="${x}" cy="62" rx="3" ry="6" fill="#fff3b0"/></g>
-  <path class="smoke" d="M${x} 62q-6-8 0-14t0-14" stroke="#fff" stroke-width="2" fill="none"/></g>`);
-}
-cg.querySelectorAll('.candle').forEach(c=>c.addEventListener('pointerdown',()=>{
-  if(c.classList.contains('off'))return;
-  c.classList.add('off');left--;
-  $('#h1').textContent=left?`Tinggal ${left} lagi…`:'';
-  if(!left){confetti();$('#t1').textContent='Yeay! 🎉';setTimeout(()=>{show('#s2');initGift()},3800)}
-}));
-$('#go').onclick=()=>{startMusic();$('#mute').style.display='block';show('#s1')};
-
-/* ---- konfeti ---- */
-function confetti(){
-  const cv=$('#cv'),x=cv.getContext('2d');cv.width=innerWidth;cv.height=innerHeight;
-  const P=[],C=['#ff8fb8','#ffd86b','#6ec6ff','#9bf0b0','#c9a6ff','#fff'];
-  for(let i=0;i<170;i++){const a=Math.random()*Math.PI*2,v=6+Math.random()*12;
-    P.push({x:cv.width/2,y:cv.height*.55,vx:Math.cos(a)*v,vy:Math.sin(a)*v-8,w:6+Math.random()*6,h:4+Math.random()*5,r:Math.random()*6,vr:Math.random()*.4-.2,c:C[i%6]})}
-  let f=0;(function a(){x.clearRect(0,0,cv.width,cv.height);
-    P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.28;p.vx*=.985;p.r+=p.vr;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.w/2,-p.h/2,p.w,p.h);x.restore()});
-    if(++f<260)requestAnimationFrame(a);else x.clearRect(0,0,cv.width,cv.height)})();
-}
-
-/* ---- scene 2: kado + kuis ---- */
-const gift=$('#gift');let qi=0,busy=false;
-function initGift(){gift.onclick=()=>{if(busy)return;qi=0;ask()}}
-function ask(){
-  const k=QUIZ[qi],z=$('#quiz');
-  z.querySelector('.n').textContent=`Soal ${qi+1} dari ${QUIZ.length}`;
-  z.querySelector('.q').textContent=k.q;
-  const box=z.querySelector('.o');box.innerHTML='';
-  k.o.map((t,i)=>({t,ok:i===0})).sort(()=>Math.random()-.5).forEach(a=>{
-    const b=document.createElement('button');b.textContent=a.t;
-    b.onclick=()=>answer(a.ok);box.appendChild(b)});
-  z.classList.add('on');
-}
-function answer(ok){
-  $('#quiz').classList.remove('on');
-  if(!ok)return flee();
-  if(++qi<QUIZ.length)return setTimeout(ask,450);
-  busy=true;$('#giftmsg').textContent='';gift.classList.add('open');
-  setTimeout(()=>{$('#letter').classList.add('on');type()},1400);
-}
-function flee(){
-  busy=true;gift.classList.add('run');$('#giftmsg').textContent='Salah! Kadonya kabur 😆';
-  let n=0;const W=innerWidth-130,H=innerHeight-260;
-  const iv=setInterval(()=>{
-    if(n++<6){gift.style.left=Math.random()*W+'px';gift.style.top=60+Math.random()*H+'px'}
-    else{clearInterval(iv);gift.style.left='calc(50% - 65px)';gift.style.top='calc(50% - 90px)';
-      setTimeout(()=>{gift.classList.remove('run');busy=false;$('#giftmsg').textContent='Dia balik lagi. Coba dari awal ya 🎁'},500)}
-  },420);
-}
-
-/* ---- surat ---- */
-function finish(){const p=$('#paper');p.textContent=LETTER;const b=document.createElement('button');b.id='ily';b.textContent='i love you 🤍';b.onclick=love;p.appendChild(b);setTimeout(()=>p.scrollTo({top:p.scrollHeight,behavior:'smooth'}),200)}
-function love(){
-  confetti();const H=['❤️','🤍','💖','💗','💕'];
-  for(let i=0;i<70;i++){const s=document.createElement('span');s.textContent=H[i%5];
-    s.style.cssText=`position:fixed;z-index:10;pointer-events:none;left:${Math.random()*100}vw;bottom:-40px;font-size:${18+Math.random()*28}px;opacity:0;transition:transform ${3+Math.random()*3}s ease-out,opacity 1s`;
-    document.body.appendChild(s);
-    setTimeout(()=>{s.style.opacity=1;s.style.transform=`translate(${Math.random()*80-40}px,-${60+Math.random()*50}vh)`},Math.random()*1200+30);
-    setTimeout(()=>{s.style.opacity=0},4200+Math.random()*1000);
-    setTimeout(()=>s.remove(),6500)}
-}
-function type(){
-  const p=$('#paper');let i=0,done=false;
-  p.onclick=()=>{if(!done){done=true;finish()}};
-  (function n(){if(done)return;p.textContent=LETTER.slice(0,++i);p.scrollTop=p.scrollHeight;
-    if(i<LETTER.length)setTimeout(n,/[.,\n]/.test(LETTER[i-1])?150:28);else{done=true;finish()}})();
-}
+(function(){
+  var KEY="monthsary-v1", $=function(i){return document.getElementById(i)};
+  var d={n1:"Aku",n2:"Kamu",dt:""};
+  try{var s=localStorage.getItem(KEY);if(s)d=Object.assign(d,JSON.parse(s))}catch(e){}
+  if(!d.dt){var t=new Date();t.setMonth(t.getMonth()-1);d.dt=t.toISOString().slice(0,10)}
+  var MON=["JAN","FEB","MAR","APR","MEI","JUN","JUL","AGU","SEP","OKT","NOV","DES"];
+  function render(){
+    var start=new Date(d.dt+"T00:00:00"),now=new Date();
+    var m=(now.getFullYear()-start.getFullYear())*12+now.getMonth()-start.getMonth();
+    if(now.getDate()<start.getDate())m--;
+    if(m<0)m=0;
+    $("mNum").textContent=m;
+    $("whoLine").textContent="Dari: "+d.n1+" · Untuk: "+d.n2;
+    $("sig").textContent=d.n1;
+    $("pmDate").innerHTML=String(start.getDate()).padStart(2,"0")+" "+MON[start.getMonth()]+"<br>"+start.getFullYear();
+    $("n1").value=d.n1;$("n2").value=d.n2;$("dt").value=d.dt;
+  }
+  $("editBtn").onclick=function(){$("edit").classList.toggle("on")};
+  $("save").onclick=function(){
+    d={n1:$("n1").value||"Aku",n2:$("n2").value||"Kamu",dt:$("dt").value||d.dt};
+    try{localStorage.setItem(KEY,JSON.stringify(d))}catch(e){}
+    render();$("edit").classList.remove("on");
+  };
+  $("theme").onclick=function(){
+    var r=document.documentElement,dark=getComputedStyle(r).colorScheme.indexOf("dark")>-1;
+    r.setAttribute("data-theme",dark?"light":"dark");
+  };
+  $("yr").textContent=new Date().getFullYear();
+  render();setInterval(render,60000);
+})();
 </script>
 </body>
 </html>
